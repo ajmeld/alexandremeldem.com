@@ -1,0 +1,54 @@
+# robots.txt for https://alexandremeldem.com/
+# Intent: this is a public biography page. Every crawler may read everything,
+# including AI search, AI training and user-triggered AI fetchers.
+# The named groups below add nothing technically (the * group already allows all);
+# they are there so the intent is unambiguous to each operator.
+
+User-agent: *
+Allow: /
+
+# Search engines
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+Allow: /
+
+# Google: Gemini training and grounding control token (not a crawler; does not affect Google Search)
+User-agent: Google-Extended
+Allow: /
+
+# OpenAI: ChatGPT search index, user-triggered fetch, model training
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+Allow: /
+
+# Anthropic: Claude search index, user-triggered fetch, model training
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+Allow: /
+
+# Perplexity: search index, user-triggered fetch
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# Other AI assistants and training crawlers
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: MistralAI-User
+User-agent: DuckAssistBot
+User-agent: Amazonbot
+User-agent: CCBot
+Allow: /
+
+# Link-preview fetchers (X, LinkedIn, Facebook/WhatsApp)
+User-agent: Twitterbot
+User-agent: LinkedInBot
+User-agent: facebookexternalhit
+Allow: /
+
+Sitemap: https://alexandremeldem.com/sitemap.xml
