@@ -15,8 +15,8 @@
   --ink-2: #3e3e3b;         /* secondary text, labels, dates */
   --ink-3: #6a6a66;         /* footer and the faintest notes */
   --contour: #dcdbd5;       /* terrain lines only (drawn in assets/img/terrain.svg) */
-  --accent: #e5480b;        /* the summit marker (one, at the top right of the page) */
-  --accent-text: #c63c05;   /* the X handle link in Contact: the only orange text */
+  --accent: #e5480b;        /* the summit marker (top right) and the dash above each section heading */
+  --accent-text: #c63c05;   /* orange text: the X handle link and the plus signs on "Details" */
 
   /* Typefaces */
   --font-sans: "Geist", "Geist Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -31,7 +31,7 @@
   --label-tracking: 0.1em;                                      /* letter spacing of capital labels */
 
   /* Spacing */
-  --gap-section: clamp(72px, 11vw, 132px);  /* between sections (space-4 on a wide screen) */
+  --gap-section: clamp(56px, 7vw, 84px);    /* between sections */
   --gap-heading: 28px;                      /* under a section heading */
   --gap-row: 30px;                          /* between rows in a list (space-2) */
   --page-pad-x: clamp(20px, 5vw, 66px);     /* page margin left and right (space-3 on a wide screen) */
@@ -42,8 +42,8 @@
   --max-page: 1120px;      /* widest the layout gets (the photo strip uses all of it) */
   --max-text: 680px;       /* widest a text column gets */
   --col-date: 132px;       /* date column inside rows */
-  --portrait-w: 160px;     /* portrait width on wide screens */
-  --portrait-w-phone: 112px;
+  --portrait-w: 240px;     /* portrait width on wide screens */
+  --portrait-w-phone: 152px;
 
   /* Photos */
   --photo-h: 260px;        /* height of the "In pictures" strip */
@@ -93,7 +93,7 @@ a {
   text-underline-offset: 4px;
 }
 a:active { color: var(--ink-2); }
-@media (hover: hover) { a:hover { text-decoration-thickness: 2px; } }
+@media (hover: hover) { a:hover { text-decoration-color: var(--accent); text-decoration-thickness: 2px; } }  /* orange underline on hover */
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible,
@@ -124,19 +124,33 @@ summary {
 .page { padding: var(--page-pad-top) var(--page-pad-x) var(--page-pad-bottom); }
 .page__inner, .main { display: flex; flex-direction: column; gap: var(--gap-section); min-width: 0; }
 .page__inner { position: relative; max-width: var(--max-page); margin: 0 auto; }
-.summit { position: absolute; top: 0; right: 0; width: 22px; height: 20px; fill: var(--accent); }  /* the one summit marker, top right */
+.summit { position: absolute; top: 0; right: 0; width: 30px; height: 28px; fill: var(--accent); }  /* the one summit marker, top right */
 
 /* --------------------------------------------------------------------------
    5. INTRO (portrait, name, intro sentence, facts)
    -------------------------------------------------------------------------- */
 .intro, .intro__body { display: flex; flex-direction: column; gap: 28px; }
-.intro { max-width: var(--max-text); }
+.intro__body { max-width: var(--max-text); }
 .portrait {
-  width: var(--portrait-w-phone); height: auto;
-  aspect-ratio: 3 / 4; object-fit: cover; object-position: center top;
+  flex: none; width: var(--portrait-w-phone); height: auto;
+  aspect-ratio: 4 / 5; object-fit: cover; object-position: center top;
   filter: var(--portrait-filter);
 }
 @media (min-width: 600px) { .portrait { width: var(--portrait-w); } }
+/* LinkedIn and X: square outlined boxes under the name */
+.social { display: flex; gap: 8px; }
+.box {
+  display: inline-flex; align-items: center; justify-content: center; width: var(--tap); height: var(--tap);
+  border: 1px solid var(--ink); text-decoration: none;
+  font-family: var(--font-sans); font-size: 17px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink);
+  transition: background-color var(--speed) ease, color var(--speed) ease;
+}
+.icon { display: block; width: 22px; height: 22px; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+.icon--linkedin { -webkit-mask-image: url("/assets/img/icon-linkedin.png"); mask-image: url("/assets/img/icon-linkedin.png"); }
+.icon--x { -webkit-mask-image: url("/assets/img/icon-x.png"); mask-image: url("/assets/img/icon-x.png"); }
+.box:active { background: var(--ink); color: var(--paper); }
+@media (hover: hover) { .box:hover { background: var(--ink); color: var(--paper); } }
+.box:hover, .box:active { text-decoration: none; }
 .name { font-size: var(--title-size); line-height: var(--title-lh); letter-spacing: -0.03em; font-weight: 600; }
 .name__last { white-space: nowrap; }
 .lede { font-size: var(--body-size); line-height: var(--body-lh); }
@@ -150,6 +164,7 @@ summary {
    6. SECTIONS (no rules, no boxes: a heading and space)
    -------------------------------------------------------------------------- */
 .section { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; row-gap: var(--gap-heading); scroll-margin-top: 28px; }
+.section__title::before { content: ""; display: block; width: 96px; height: 2px; margin-bottom: 18px; background: var(--accent); }  /* the thin orange line above each heading */
 .section__title { font-size: var(--heading-size); line-height: var(--heading-lh); letter-spacing: -0.02em; font-weight: 600; }
 .section__body { grid-column: 1 / -1; min-width: 0; max-width: var(--max-text); display: flex; flex-direction: column; }
 .prose { gap: 18px; }
@@ -173,11 +188,12 @@ summary {
    -------------------------------------------------------------------------- */
 summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: var(--tap); -webkit-tap-highlight-color: transparent; }
 summary::-webkit-details-marker { display: none; }
-summary::before { content: "+"; display: inline-block; width: 1.6em; font-weight: 400; }
+summary::before { content: "+"; display: inline-block; width: 1.6em; font-weight: 500; color: var(--accent-text); }  /* orange plus and minus */
 details[open] > summary::before { content: "\2212"; }
 @media (hover: hover) { summary:hover { color: var(--ink); } }
 
-.more { margin-top: 2px; }
+.more { margin-top: 0; }
+.more:not([open]) { margin-bottom: -12px; }  /* keeps rows with "Details" as evenly spaced as the other lists */
 .more__body { display: flex; flex-direction: column; gap: 12px; padding-bottom: 6px; font-size: var(--small-size); line-height: var(--small-lh); color: var(--ink-2); }
 
 .coverage { margin-top: 18px; }

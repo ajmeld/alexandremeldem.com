@@ -23,8 +23,8 @@ The site follows the "Alexandre Meldem" design system: paper ground, one terrain
 | `--ink` | Name, headings, running text, link underlines |
 | `--ink-2` | Secondary text, labels, dates, captions |
 | `--ink-3` | Footer |
-| `--accent` | The summit marker: one orange triangle, at the top right of the page |
-| `--accent-text` | The X handle link in Contact. The only orange text; keep it that way |
+| `--accent` | The summit marker: one orange triangle at the top right, and the short dash above each section heading |
+| `--accent-text` | Orange text: the X handle link in Contact and the plus signs on the toggles |
 | `--font-sans`, `--font-mono` | Typefaces. To swap them, also replace the files in `assets/fonts/` and the "FONT FILES" block |
 | `--title-size`, `--title-lh` | Size of "Alexandre Meldem" (smallest, fluid, largest) |
 | `--heading-size`, `--heading-lh` | Section headings |
@@ -44,7 +44,7 @@ The site follows the "Alexandre Meldem" design system: paper ground, one terrain
 
 The terrain lines are drawn in `assets/img/terrain.svg`, the design system's Paper terrain. The design system says not to recolour, fade or redraw it; to replace it, swap in another Terrain file under the same name.
 
-Design system rules that the stylesheet relies on: no boxes, borders or panels around sections; square corners on photos; no icons; orange only on the X handle and the one summit marker.
+Design system rules that the stylesheet relies on: no boxes, borders or panels around sections; square corners on photos; no icons; orange only as small touches: the summit marker, the X handle, the plus signs and link hover.
 
 ## Photos ("In pictures")
 
