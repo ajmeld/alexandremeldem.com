@@ -1,7 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://alexandremeldem.com/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://alexandremeldem.com/assets/img/alexandre-meldem.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alexandremeldem.com/assets/img/flyability-elios-2-on-site-inspection.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alexandremeldem.com/assets/img/radioactive-waste-vault-3d-map-drone-us-department-of-energy.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alexandremeldem.com/assets/img/swiss-scale-up-report-2026.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alexandremeldem.com/assets/img/swiss-greek-tech-exchange-panel-swiss-vcs.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alexandremeldem.com/assets/img/underground-mine-drone-inspection-data-review.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alexandremeldem.com/assets/img/swiss-deep-tech-information-platform-presentation.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://alexandremeldem.com/assets/img/alexandre-meldem-with-president-bill-clinton.jpg</image:loc>
+    </image:image>
   </url>
 </urlset>

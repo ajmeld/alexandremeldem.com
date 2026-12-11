@@ -8,7 +8,7 @@ A plain guide for changing how the site looks without breaking how it is found.
 |---|---|---|
 | Colours, fonts, sizes, spacing, photo strip height, black-and-white photos | `styles.css` | Almost always only the "DESIGN TOKENS" block at the very top. |
 | Wording, links, a new press item, photo order | `index.html` | Rarely. Copy an existing block and change the text. |
-| Behaviour of the photo arrows and the e-mail "Copied" button | `script.js` | Normally never. |
+| Behaviour of the looping photo band and the e-mail "Copied" button | `script.js` | Normally never. |
 | Photos | `assets/img/` | See "Photos" below. |
 
 After a change, open the page on a phone and on a computer before publishing.
@@ -55,9 +55,10 @@ Each photo is one block in `index.html`, inside `<div class="photos__strip">`:
     <figcaption>Caption text</figcaption>
     </figure>
 
-- **Change the order:** move a whole `<figure>…</figure>` block up or down. The arrows follow automatically.
+- **Change the order:** move a whole `<figure>…</figure>` block up or down. The looping band follows automatically.
 - **Add a photo:** save two JPEG files in `assets/img/`: `NAME.jpg` (694×520 for a wide 4:3 photo, 390×520 for an upright 3:4 photo) and `NAME-260.jpg` at half that size (347×260 or 195×260). Use a lower-case name with hyphens that says what the photo shows. Copy a block, use `photo--landscape` (wide) or `photo--portrait` (upright), set `width`/`height` to the size of `NAME.jpg`, and write a real `alt` sentence.
 - **Remove a photo:** delete its block. Leave the image file on the server (see below).
+- **So a new photo can be found in image search:** also add its address to `sitemap.xml` (copy an `<image:image>` block) and add a matching `ImageObject` entry to the structured data in `index.html` (copy one of the `#photo-…` entries and list its `@id` under `image` in the `ProfilePage` entry). If you appear in the photo, say so by name in the `alt` text.
 - **Portrait:** replace `assets/img/alexandre-meldem.jpg` (640×853) and `alexandre-meldem-320.jpg` (320×427) with new files of the same names and sizes.
 
 ## Do not change

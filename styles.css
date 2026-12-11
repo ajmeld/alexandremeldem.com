@@ -103,7 +103,6 @@ main:focus { outline: none; }
 /* mono label styles */
 .facts dt,
 .contact dt,
-.nav,
 summary {
   font-family: var(--font-mono); font-size: var(--label-size); line-height: var(--label-lh);
   font-weight: 500; letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--ink-2);
@@ -207,20 +206,10 @@ details[open] > summary::before { content: "\2212"; }
 
 /* --------------------------------------------------------------------------
    9. PHOTO STRIP ("In pictures")
-   Without JavaScript: a normal sideways-scrolling strip, Prev/Next hidden.
-   With JavaScript (html.js): Prev/Next shown; swipe still works.
+   Without JavaScript: a normal sideways-scrolling strip that ends at the last photo.
+   With JavaScript (html.js): an endless band. Scroll, swipe or drag sideways and the
+   first photo follows the last. script.js adds the repeated photos (.photo--clone).
    -------------------------------------------------------------------------- */
-.photos__nav { flex: none; display: flex; gap: 8px; visibility: hidden; }
-.js .photos__nav { visibility: visible; }
-.nav {
-  flex: none; display: inline-flex; align-items: center; justify-content: center;
-  min-width: var(--tap); height: var(--tap); padding: 0 6px;
-  border: 0; border-radius: 0; background: transparent; cursor: pointer;
-  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
-  -webkit-tap-highlight-color: transparent;
-}
-.nav:active { color: var(--ink); }
-@media (hover: hover) { .nav:hover { color: var(--ink); } }
 
 .photos__body { grid-column: 1 / -1; min-width: 0; }
 .photos__strip {
@@ -234,11 +223,13 @@ details[open] > summary::before { content: "\2212"; }
 .js .photos__strip { scrollbar-width: none; }
 .js .photos__strip::-webkit-scrollbar { display: none; }
 .photos__strip:focus-visible { outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .js .photos__strip { cursor: grab; } }
+.js .photos__strip.is-dragging { cursor: grabbing; scroll-snap-type: none; -webkit-user-select: none; user-select: none; }
 
 .photo { flex: 0 0 auto; min-width: 0; display: flex; flex-direction: column; gap: 10px; scroll-snap-align: start; }
 .photo--portrait  { width: calc(var(--photo-h) * 0.75); }     /* upright 3:4 photo */
 .photo--landscape { width: calc(var(--photo-h) * 1.3333); }   /* wide 4:3 photo */
-.photo img { width: 100%; height: var(--photo-h); object-fit: cover; filter: var(--photo-filter); }
+.photo img { width: 100%; height: var(--photo-h); object-fit: cover; filter: var(--photo-filter); -webkit-user-drag: none; }
 .photo figcaption { font-size: var(--small-size); line-height: 21px; color: var(--ink-2); }
 
 /* --------------------------------------------------------------------------
@@ -263,7 +254,7 @@ details[open] > summary::before { content: "\2212"; }
   *, *::before, *::after, details::details-content { transition: none !important; scroll-behavior: auto !important; }
 }
 @media print {
-  body::before, .skip-link, .photos__nav { display: none; }
+  body::before, .skip-link, .photo--clone { display: none; }
   .photos__strip { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
   details::details-content { block-size: auto; content-visibility: visible; }
 }
