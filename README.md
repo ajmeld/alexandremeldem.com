@@ -9,6 +9,7 @@ A plain guide for changing how the site looks without breaking how it is found.
 | Colours, fonts, sizes, spacing, photo strip height, black-and-white photos | `styles.css` | Almost always only the "DESIGN TOKENS" block at the very top. |
 | Wording, links, a new press item, photo order | `index.html` | Rarely. Copy an existing block and change the text. |
 | Behaviour of the looping photo band and the e-mail "Copied" button | `script.js` | Normally never. |
+| How far the map slides while scrolling, how fast the lines draw in | `styles.css` | The two `--terrain-…` tokens in the "DESIGN TOKENS" block. |
 | Photos | `assets/img/` | See "Photos" below. |
 
 After a change, open the page on a phone and on a computer before publishing.
@@ -41,8 +42,17 @@ The site follows the "Alexandre Meldem" design system: paper ground, one terrain
 | `--photo-h`, `--photo-gap` | Height of the photo strip / gap between photos |
 | `--photo-filter`, `--portrait-filter` | Black-and-white look. Set to `none` for colour (the files are in colour) |
 | `--tap` | Minimum height of anything tappable (keep at 44px or more for phones) |
+| `--terrain-room` | How far the map slides while the page scrolls. It is the spare terrain past each edge of the screen, in % of the screen, and the map is shown larger by twice that amount. `0` gives a map that stays put |
+| `--terrain-draw` | How long the contour lines take to draw in when the page opens |
 
-The terrain lines are drawn in `assets/img/terrain.svg`, the design system's Paper terrain. The design system says not to recolour, fade or redraw it; to replace it, swap in another Terrain file under the same name.
+The terrain lines are the design system's Paper terrain. The design system says not to recolour, fade or redraw it. The drawing exists in two places, which must stay identical:
+
+- `assets/img/terrain.svg`, the still image used by `404.html`.
+- The `<div class="terrain">` block at the very end of `index.html`, which holds the same `<path>`. The home page uses this copy so the map can move.
+
+To replace the terrain, swap in another Terrain file under the same name and paste its `<path …>` over the one in `index.html`. If the new drawing has a single line longer than 2400 units, raise the two `2400` values in the "BASE AND TERRAIN" block of `styles.css` to match.
+
+**Terrain motion.** On the home page the map slides slowly up and to the left as the page scrolls down, and its lines draw in once when the page opens. Both are off for visitors who ask their device for less motion, and for print. `styles.css` does the sliding in browsers that can tie an animation to scrolling; `script.js` does the same for the others.
 
 Design system rules that the stylesheet relies on: no boxes, borders or panels around sections; square corners on photos; no icons; orange only as small touches: the summit marker, the X handle, the plus signs and link hover.
 

@@ -14,7 +14,7 @@
   --ink: #0a0a0a;           /* name, headings, running text, link underlines */
   --ink-2: #3e3e3b;         /* secondary text, labels, dates */
   --ink-3: #6a6a66;         /* footer and the faintest notes */
-  --contour: #dcdbd5;       /* terrain lines only (drawn in assets/img/terrain.svg) */
+  --contour: #dcdbd5;       /* terrain lines only (drawn in assets/img/terrain.svg and in the terrain block of index.html) */
   --accent: #e5480b;        /* the summit marker (top right) and the dash above each section heading */
   --accent-text: #c63c05;   /* orange text: the X handle link and the plus signs on "Details" */
 
@@ -53,6 +53,10 @@
 
   --tap: 44px;             /* minimum height of anything tappable */
   --speed: 0.12s;
+
+  /* Terrain motion */
+  --terrain-room: 10;      /* how far the map slides while the page scrolls: spare terrain past each edge, in % of the screen. 0 = a map that stays put */
+  --terrain-draw: 1.4s;    /* how long the contour lines take to draw in when the page opens */
 }
 
 /* --------------------------------------------------------------------------
@@ -75,10 +79,53 @@ body {
   font-size: var(--body-size);
   line-height: var(--body-lh);
 }
-/* One terrain, fixed behind the page at full size, uniform while the page scrolls */
+/* One terrain behind the page. On pages without the moving map (404.html) it is a still image. */
 body::before {
   content: ""; position: fixed; z-index: -1; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh;
   background: var(--paper) url("/assets/img/terrain.svg") center / cover no-repeat;
+}
+body.has-terrain::before { content: none; }
+
+/* The moving map (index.html): the same terrain, drawn by the <div class="terrain"> at the end of the page.
+   - It slides slowly on a diagonal while the page scrolls, as if the map were being moved under the text.
+   - Its lines draw in once when the page opens.
+   Both are switched off for visitors who ask their device for less motion. */
+.terrain {
+  --unit: 1vh;
+  display: block;   /* the block is marked "hidden" in index.html until this stylesheet is in place */
+  position: fixed; z-index: -1; left: 0; top: 0; width: 100%; height: 100vh;
+  overflow: hidden; pointer-events: none;
+}
+@supports (height: 1lvh) { .terrain { --unit: 1lvh; height: 100lvh; } }
+.terrain__map {
+  /* The map is larger than the screen by --terrain-room on every side, so no edge shows while it slides.
+     Sideways there is more room than up and down, which makes the slide a shallow diagonal. */
+  --room-y: calc(var(--terrain-room) * var(--unit));
+  --map-h: calc(100 * var(--unit) + 2 * var(--room-y));
+  --map-w: max(100vw + var(--terrain-room) * 2vw, min(100vw + 3.2 * var(--room-y), var(--map-h) * 16 / 9));
+  --room-x: calc((var(--map-w) - 100vw) / 2);
+  position: absolute; left: calc(-1 * var(--room-x)); top: calc(-1 * var(--room-y));
+  width: var(--map-w); height: var(--map-h);
+  transform: translate3d(var(--room-x), var(--room-y), 0);   /* where the map sits at the top of the page */
+  will-change: transform;
+}
+/* The larger map would thicken the lines; this keeps them as fine as in the still terrain. */
+.terrain__map path { stroke-width: calc(1.65px / (1 + var(--terrain-room) / 50)); }
+
+@keyframes terrain-slide {   /* top of the page -> bottom of the page: the map moves up and to the left */
+  from { transform: translate3d(var(--room-x), var(--room-y), 0); }
+  to   { transform: translate3d(calc(-1 * var(--room-x)), calc(-1 * var(--room-y)), 0); }
+}
+@keyframes terrain-draw { from { stroke-dashoffset: 2400; } to { stroke-dashoffset: 0; } }   /* 2400 is longer than the longest contour line */
+@media (prefers-reduced-motion: no-preference) {
+  .terrain__map path {
+    stroke-dasharray: 2400;
+    animation: terrain-draw var(--terrain-draw) cubic-bezier(0.3, 0.3, 0.3, 1) 0.15s both;
+  }
+  /* Browsers that can tie an animation to scrolling slide the map here; script.js does it for the others. */
+  @supports (animation-timeline: scroll()) {
+    .terrain__map { animation: terrain-slide 1ms linear both; animation-timeline: scroll(root block); }   /* 1ms: some browsers need a duration, scrolling sets the real pace */
+  }
 }
 h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
 ul { list-style: none; }
@@ -254,7 +301,7 @@ details[open] > summary::before { content: "\2212"; }
   *, *::before, *::after, details::details-content { transition: none !important; scroll-behavior: auto !important; }
 }
 @media print {
-  body::before, .skip-link, .photo--clone { display: none; }
+  body::before, .terrain, .skip-link, .photo--clone { display: none; }
   .photos__strip { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
   details::details-content { block-size: auto; content-visibility: visible; }
 }

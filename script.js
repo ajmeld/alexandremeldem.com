@@ -132,6 +132,32 @@
     }
   }
 
+  /* ---- Terrain: the map slides on a diagonal while the page scrolls ----
+     Browsers that can tie an animation to scrolling do this in styles.css alone.
+     This gives the same movement to the browsers that cannot. */
+  var map = document.querySelector('.terrain__map');
+  var cssCanSlide = window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()');
+  if (map && !cssCanSlide && !(reduceMotion && reduceMotion.matches)) {
+    var roomX = 0, roomY = 0, queued = false;
+    var measure = function () {            /* the spare terrain past each edge, set in styles.css */
+      var cs = window.getComputedStyle(map);
+      roomX = -parseFloat(cs.left) || 0;
+      roomY = -parseFloat(cs.top) || 0;
+    };
+    var slide = function () {
+      queued = false;
+      var max = root.scrollHeight - root.clientHeight;
+      var y = window.pageYOffset || root.scrollTop || 0;
+      var t = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;      /* 0 at the top of the page, 1 at the bottom */
+      var k = 1 - 2 * t;
+      map.style.transform = 'translate3d(' + (roomX * k).toFixed(2) + 'px,' + (roomY * k).toFixed(2) + 'px,0)';
+    };
+    var slideSoon = function () { if (!queued) { queued = true; window.requestAnimationFrame(slide); } };
+    measure(); slide();
+    window.addEventListener('scroll', slideSoon, { passive: true });
+    window.addEventListener('resize', function () { measure(); slideSoon(); });
+  }
+
   /* ---- E-mail button: still a mailto link, also copies the address ---- */
   var mail = document.querySelector('[data-copy]');
   if (mail && navigator.clipboard && navigator.clipboard.writeText) {
